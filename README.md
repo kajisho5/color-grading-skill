@@ -234,7 +234,8 @@ color-grading doctor --json     # color-grading/doctor@1: environment vs. contra
 ```
 
 `contract/contract.json` is the same contract committed as a file (byte for byte the `color-grading contract --json` output),
-so any release's contract is `git show vX.Y.Z:contract/contract.json`, with nothing installed or run. Regenerate it
+so from v1.1.1 on a release's contract is `git show vX.Y.Z:contract/contract.json`, with nothing installed or run (an older
+tag has no such file: run `color-grading contract --json` from that release). Regenerate it
 with `python contract/generate.py` after a contract change: a test fails when it is stale, and the release workflow
 regenerates it after the version bump.
 
